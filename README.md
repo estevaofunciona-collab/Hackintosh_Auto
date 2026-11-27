@@ -121,4 +121,4 @@ MIT - see [LICENSE](LICENSE).
 - On a Hackintosh GPU without acceleration the simulator can be very slow.
 
 ### iPhone simulator from Windows (bridge)
-`windows/iPhone_Simulator_Windows.bat` controls the iOS Simulator running on your Hackintosh/Mac over SSH and shows it through VNC/screenshots. The simulator itself still runs on macOS (Apple's license only allows Xcode on Apple-branded macOS); nothing from Apple is bundled or downloaded by this project.
+`windows/iPhone_Simulator_Windows.bat` controls the iOS Simulator running on your Hackintosh/Mac over SSH and shows it live in your browser (a small viewer served from the Mac through an SSH tunnel, view-only). The simulator itself still runs on macOS (Apple's license only allows Xcode on Apple-branded macOS); nothing from Apple is bundled or downloaded by this project.
