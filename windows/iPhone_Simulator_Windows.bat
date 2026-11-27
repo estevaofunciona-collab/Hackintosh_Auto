@@ -3,7 +3,7 @@ setlocal EnableDelayedExpansion
 chcp 65001 >nul
 title iPhone no navegador - Hackintosh Auto
 set "CFG=%USERPROFILE%\.hackintosh_sim.txt"
-set "MACIP=" & set "MACUSER="
+set "MACIP=" & set "MACUSER=c"
 if exist "%CFG%" ( for /f "usebackq tokens=1,2 delims=," %%a in ("%CFG%") do ( set "MACIP=%%a" & set "MACUSER=%%b" ) )
 where ssh >nul 2>&1
 if errorlevel 1 ( echo OpenSSH client not found. Settings ^> Apps ^> Optional features ^> OpenSSH Client. & pause & exit /b 1 )
@@ -20,7 +20,8 @@ if not defined MACIP (
   echo.
   echo On the Mac: System Settings ^> General ^> Sharing ^> turn ON "Remote Login".
   set /p "MACIP=Mac IP address (e.g. 192.168.0.20): "
-  set /p "MACUSER=Mac user name: "
+  set /p "MACUSER=Mac user name (Enter = c): "
+  if not defined MACUSER set "MACUSER=c"
   >"%CFG%" echo !MACIP!,!MACUSER!
 )
 set "T=%MACUSER%@%MACIP%"
