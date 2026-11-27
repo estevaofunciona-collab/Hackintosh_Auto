@@ -31,11 +31,12 @@ echo [1/3] Creating/starting the iPhone on the Mac (password asked; first time d
 ssh -t %T% "curl -fsSL %RAW%/iPhone_Simulator.command -o /tmp/iPhone_Simulator.command && bash /tmp/iPhone_Simulator.command"
 echo.
 echo [2/3] Starting the web viewer on the Mac...
-ssh %T% "pkill -f iphone_web.py; curl -fsSL %RAW%/iphone_web.py -o /tmp/iphone_web.py && (nohup python3 /tmp/iphone_web.py >/tmp/iphone_web.log 2>&1 </dev/null &)"
+ssh %T% "pkill -f '[i]phone_web.py'; curl -fsSL %RAW%/iphone_web.py -o /tmp/iphone_web.py && (nohup python3 /tmp/iphone_web.py >/tmp/iphone_web.log 2>&1 </dev/null &)"
 echo.
 echo [3/3] Opening the tunnel and your browser (password asked once more)...
 start "iPhone tunnel - leave open" ssh -N -L 8765:127.0.0.1:8765 %T%
-timeout /t 6 >nul
+echo Type the Mac password in the "iPhone tunnel" window, wait until it just sits there, then come back here.
+pause
 start "" "http://127.0.0.1:8765"
 echo.
 echo The iPhone is now in your browser. Close the "iPhone tunnel" window to stop.
