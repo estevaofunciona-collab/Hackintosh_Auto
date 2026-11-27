@@ -119,3 +119,6 @@ MIT - see [LICENSE](LICENSE).
 - It needs the full **Xcode** app (free, from the App Store or developer.apple.com) and an Apple ID to download Xcode.
 - It does not work on Windows or Linux.
 - On a Hackintosh GPU without acceleration the simulator can be very slow.
+
+### iPhone simulator from Windows (bridge)
+`windows/iPhone_Simulator_Windows.bat` controls the iOS Simulator running on your Hackintosh/Mac over SSH and shows it through VNC/screenshots. The simulator itself still runs on macOS (Apple's license only allows Xcode on Apple-branded macOS); nothing from Apple is bundled or downloaded by this project.
