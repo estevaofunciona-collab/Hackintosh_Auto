@@ -3,7 +3,7 @@ setlocal EnableDelayedExpansion
 chcp 65001 >nul
 title iPhone no navegador - Hackintosh Auto
 set "CFG=%USERPROFILE%\.hackintosh_sim.txt"
-set "MACIP=" & set "MACUSER=c"
+set "MACIP=" & set "MACUSER=estevao"
 if exist "%CFG%" ( for /f "usebackq tokens=1,2 delims=," %%a in ("%CFG%") do ( set "MACIP=%%a" & set "MACUSER=%%b" ) )
 where ssh >nul 2>&1
 if errorlevel 1 ( echo OpenSSH client not found. Settings ^> Apps ^> Optional features ^> OpenSSH Client. & pause & exit /b 1 )
@@ -20,11 +20,18 @@ if not defined MACIP (
   echo.
   echo On the Mac: System Settings ^> General ^> Sharing ^> turn ON "Remote Login".
   set /p "MACIP=Mac IP address (e.g. 192.168.0.20): "
-  set /p "MACUSER=Mac user name (Enter = c): "
-  if not defined MACUSER set "MACUSER=c"
+  set /p "MACUSER=Mac user name (Enter = estevao): "
+  if not defined MACUSER set "MACUSER=estevao"
   >"%CFG%" echo !MACIP!,!MACUSER!
 )
 set "T=%MACUSER%@%MACIP%"
+set "KEY=%USERPROFILE%\.ssh\id_ed25519"
+set "DONE=%USERPROFILE%\.hackintosh_sim_key_%MACIP%.ok"
+if not exist "%KEY%" ssh-keygen -t ed25519 -N "" -f "%KEY%"
+if not exist "%DONE%" (
+  echo One-time setup: type the Mac password ONCE so the next logins need no password.
+  type "%KEY%.pub" | ssh %T% "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 700 ~/.ssh && chmod 600 ~/.ssh/authorized_keys" && echo ok>"%DONE%"
+)
 set "RAW=https://raw.githubusercontent.com/estevaofunciona-collab/Hackintosh_Auto/main/macos"
 
 echo.
