@@ -110,15 +110,3 @@ This project is not affiliated with Apple or the OpenCore project. macOS is lice
 ## License
 
 MIT - see [LICENSE](LICENSE).
-
-## iPhone simulator (macOS only)
-
-`macos/iPhone_Simulator.command` creates and opens an **iPhone simulator** with Xcode's iOS Simulator. It checks that Xcode is installed, downloads the iOS runtime if needed (`xcodebuild -downloadPlatform iOS`, several GB), creates a simulator named "iPhone Auto Hackintosh" with `xcrun simctl` and opens it.
-
-- This is the **iOS Simulator**, not a real iPhone VM: it runs apps built for the simulator, not App Store apps.
-- It needs the full **Xcode** app (free, from the App Store or developer.apple.com) and an Apple ID to download Xcode.
-- It does not work on Windows or Linux.
-- On a Hackintosh GPU without acceleration the simulator can be very slow.
-
-### iPhone simulator from Windows (bridge)
-`windows/iPhone_Simulator_Windows.bat` controls the iOS Simulator running on your Hackintosh/Mac over SSH and shows it live in your browser (a small viewer served from the Mac through an SSH tunnel, view-only). The simulator itself still runs on macOS (Apple's license only allows Xcode on Apple-branded macOS); nothing from Apple is bundled or downloaded by this project.
