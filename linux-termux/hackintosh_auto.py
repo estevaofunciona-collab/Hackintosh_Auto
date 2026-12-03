@@ -1008,7 +1008,16 @@ def main():
     good = [i for i, l in enumerate(avail) if l == 0]
     maybe = [i for i, l in enumerate(avail) if l == 1]
     default = (good[-1] if good else maybe[-1] if maybe else len(MACOS) - 1) + 1
-    idx = choose("Which macOS do you want?", labels, default)
+    labels.append("Golden Gate  (macOS 27)  NOT AVAILABLE - Apple silicon only; no PC can install it with OpenCore")
+    while True:
+        idx = choose("Which macOS do you want?", labels, default)
+        if idx < len(MACOS):
+            break
+        warn("macOS 27 'Golden Gate' only exists for Apple silicon Macs (released 2026-09-14). Intel Macs and x86 PCs are not supported,")
+        warn("and OpenCore cannot boot it. macOS 26 Tahoe is the last release for Intel/Hackintosh (Apple security updates until about 2028, no official date).")
+        warn("Only experimental projects (Liberator, Stela) try it, and only with NVIDIA GTX 16 / RTX 20 or newer GPUs; they are slow, disable SIP")
+        warn("and code-signing checks, and are not supported here. Pick Tahoe (or an older version) instead.")
+        default = len(MACOS)
     name, ver, board, mlb, extra = MACOS[idx]
     if avail[idx] == 2:
         warn("This version is not recommended for your hardware; continuing anyway as you asked.")
